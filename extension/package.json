@@ -1,0 +1,67 @@
+{
+  "name": "readmegen-extension",
+  "displayName": "ReadmeGen",
+  "description": "AI-Powered human-sounding README generator",
+  "version": "1.0.0",
+  "publisher": "readmegen",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "vscode:prepublish": "node esbuild.js",
+    "dev": "node esbuild.js --watch",
+    "build": "node esbuild.js",
+    "package": "vsce package"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.1",
+    "typescript": "^5.3.3"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "readmegen.generate",
+        "title": "Generate README",
+        "category": "ReadmeGen"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "readmegen.generate",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "readmegen.generate"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ReadmeGen",
+      "properties": {
+        "readmegen.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:3001",
+          "description": "Backend API URL"
+        },
+        "readmegen.githubToken": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub personal access token"
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onCommand:readmegen.generate"
+  ]
+}
